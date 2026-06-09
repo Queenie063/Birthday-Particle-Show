@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>生日粒子秀</title>
+    <link rel="stylesheet" href="./styles.css?v=20260609-birthday-fit" />
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <canvas id="scene"></canvas>
+
+      <section class="title title-intro">
+        <p class="eyebrow"></p>
+        <h1>使用你的魔法吧</h1>
+        <p class="wish"></p>
+      </section>
+
+      <section class="center-prompt" id="centerPrompt">
+        <p>现在，先打开摄像头吧~</p>
+      </section>
+
+      <section class="blessing" id="blessingText" aria-live="polite">
+        <p class="blessing-kicker"></p>
+        <h2 id="blessingTitle">Happy Birthday</h2>
+        <p id="blessingLine">汪汪</p>
+      </section>
+
+      <aside class="panel" aria-label="控制面板">
+        <div class="panel-row status-row">
+          <span class="status-dot" id="cameraDot"></span>
+          <span id="cameraStatus">手动模式</span>
+        </div>
+
+        <div class="shape-grid hidden" id="shapeGrid" aria-label="选择粒子造型">
+          <button class="shape-button active" type="button" data-shape="scatter">散点</button>
+          <button class="shape-button" type="button" data-shape="flower">花朵</button>
+          <button class="shape-button" type="button" data-shape="wishText">温柔祝福</button>
+          <button class="shape-button" type="button" data-shape="heart">爱心</button>
+          <button class="shape-button" type="button" data-shape="birthdayText">生日祝福</button>
+        </div>
+
+        <label class="control">
+          <span>颜色</span>
+          <input id="colorPicker" type="color" value="#ff5fa2" />
+        </label>
+
+        <label class="control">
+          <span>扩散</span>
+          <input id="spreadSlider" type="range" min="0" max="100" value="8" />
+        </label>
+
+        <label class="control">
+          <span>亮度</span>
+          <input id="glowSlider" type="range" min="35" max="100" value="76" />
+        </label>
+
+        <div class="action-row">
+          <button id="showButton" class="text-button" type="button">自动演出</button>
+          <button id="cameraButton" class="icon-button" type="button" title="开启摄像头" aria-label="开启摄像头">
+            <span class="camera-icon" aria-hidden="true"></span>
+          </button>
+          <button id="fullscreenButton" class="icon-button" type="button" title="全屏" aria-label="全屏">
+            <span class="fullscreen-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </aside>
+
+      <aside class="gesture-hud" aria-label="手势提示">
+        <div class="hand-card">
+          <canvas id="handCanvas" width="300" height="180" aria-label="实时手势骨架"></canvas>
+        </div>
+      </aside>
+
+      <aside class="hint-toast" aria-live="polite">
+        <span id="hintGesture">相机</span>
+        <p id="hintText">现在，先打开摄像头吧~</p>
+      </aside>
+
+      <video id="cameraPreview" class="camera-preview" playsinline muted></video>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+          "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs"
+        }
+      }
+    </script>
+    <script type="module" src="./app.js?v=20260609-birthday-fit"></script>
+  </body>
+</html>
